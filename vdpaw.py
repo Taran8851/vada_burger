@@ -28,10 +28,6 @@ val_ds = val_ds.map(
     lambda x, y: (tf.image.rgb_to_grayscale(x) / 255.0, y)
 )
 
-# Removed the redundant scaling operations below
-# train_ds = train_ds.map(lambda x, y: (x/255.0, y))
-# val_ds   = val_ds.map(lambda x, y: (x/255.0, y))
-
 model = models.Sequential([
     layers.Conv2D(32, (3,3), activation="relu", input_shape=(64,64,1)), # Changed input_shape to (64,64,1)
     layers.MaxPooling2D((2,2)),
